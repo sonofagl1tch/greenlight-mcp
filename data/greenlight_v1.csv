@@ -1,0 +1,29 @@
+title,description,amount,frequency,days,due_date,child_name,type,requires_photo
+Morning Routine,Bathroom (teeth/hair/deodorant/wash face) + get dressed + make bed + breakfast,0.00,daily,,,Lex,routine,false
+Morning Routine,Bathroom (teeth/hair/deodorant/wash face) + get dressed + make bed + breakfast,0.00,daily,,,Zee,routine,false
+Morning Routine,Brush teeth + get dressed + make bed + breakfast,0.00,daily,,,Vladito,routine,false
+Feed the Dogs (Morning),Feed dogs 7:00-7:30am (dry food + wet food),0.00,daily,,,All,routine,false
+Feed the Dogs (Dinner),Feed dogs at dinner time (dry food + wet food),0.00,daily,,,All,routine,false
+Sunday Prep,Put clothes for the week in cubby & plan breakfasts,0.00,weekly,Sunday,,All,routine,false
+Do your homework,Complete daily homework & practice skill (5:00-6:00pm),0.00,daily,,,Lex,allowance,false
+Do your homework,Complete daily homework & practice skill (5:00-6:00pm),0.00,daily,,,Zee,allowance,false
+Clean bedroom,Clothes in hamper + items in boxes/drawers + bed made,0.00,daily,,,Lex,allowance,false
+Clean bedroom,Clothes in hamper + items in boxes/drawers + bed made,0.00,daily,,,Zee,allowance,false
+Clean bedroom,Clothes in hamper + toys put away + bed made,0.00,daily,,,Vladito,allowance,false
+Take a Shower,Evening shower,0.00,weekly,Sun|Tue|Thu,,Zee,routine,false
+Take a Shower,Evening shower,0.00,weekly,Mon|Wed|Fri,,Lex,routine,false
+Family Reset & Bedtime,Tidy common rooms + backpacks ready + teeth + PJs + reading (8:00-8:30pm),0.00,daily,,,All,routine,false
+Take out bins to curb,Bring trash and recycling bins to the curb,0.00,weekly,Monday,,All,allowance,false
+Bring in garbage bins,Bring in empty bins from the curb,0.00,weekly,Tuesday,,Lex,allowance,false
+Bring in garbage bins,Bring in empty bins from the curb,0.00,weekly,Tuesday,,Zee,allowance,false
+Garbage - Collect around house,Collect trash from bathrooms and laundry room,0.00,weekly,Sunday,,All,allowance,false
+Garbage - Empty kitchen,Empty kitchen trash and recycling bins,0.00,daily,,,All,allowance,false
+Garbage - Put new bags,Put fresh bags into all trash cans,0.00,weekly,Sunday,,All,allowance,false
+Clean Bathroom,Scrub toilet + wipe sink + clean mirror + scrub tub/shower,3.00,weekly,Saturday,,All,pay_per_chore,true
+Do Laundry,Separate colors + washer + dryer + sort into baskets for Zee/Lex/Vladito (Madrea folds),1.00,weekly,Saturday,,All,pay_per_chore,false
+Dishes - Unload,Pots/pans on drying mat + put away plates/bowls/cups/silverware,1.00,daily,,,All,pay_per_chore,false
+Dishes - Reload,Cups top + silverware basket + plates bottom. Hand-wash baking pans/cast iron/non-stick!,1.00,daily,,,All,pay_per_chore,false
+Doggie Duty,Clean up yard into outdoor bin (if full take out and replace bag),0.50,weekly,Saturday,,All,pay_per_chore,false
+Vacuum around the house,Vacuum all main rooms,5.00,weekly,Saturday,,All,pay_per_chore,false
+Put away laundry,Fold and put away clean clothes into drawers,0.25,daily,,,Lex,pay_per_chore,false
+Take out the trash,Take indoor trash bag to outside bin,0.25,daily,,,Zee,pay_per_chore,false

@@ -1,0 +1,43 @@
+[
+  {
+    "title": "Make Bed",
+    "description": "Make bed neatly each morning",
+    "amount": 0.50,
+    "frequency": "daily",
+    "child_name": "Lex",
+    "requires_photo": false
+  },
+  {
+    "title": "Feed the Dog",
+    "description": "Fill water and food bowls",
+    "amount": 1.00,
+    "frequency": "daily",
+    "child_name": "Lex"
+  },
+  {
+    "title": "Clean Bedroom",
+    "description": "Put away clothes and vacuum floor",
+    "amount": 3.00,
+    "frequency": "weekly",
+    "days": ["saturday"],
+    "child_name": "Zee",
+    "requires_photo": true
+  },
+  {
+    "title": "Empty Dishwasher",
+    "description": "Unload clean dishes to cabinets",
+    "amount": 1.50,
+    "frequency": "weekly",
+    "days": ["monday", "wednesday", "friday"],
+    "child_name": "Zee"
+  },
+  {
+    "title": "Wash the Car",
+    "description": "Wash and vacuum the family car",
+    "amount": 10.00,
+    "frequency": "once",
+    "due_date": "2026-09-06",
+    "child_name": "Vladito",
+    "requires_photo": true
+  }
+]

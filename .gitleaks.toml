@@ -1,0 +1,36 @@
+title = "greenlight-mcp secret and privacy scanner configuration"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "greenlight-bearer-jwt"
+description = "Detect hardcoded JWT or Greenlight Bearer session tokens"
+regex = '''(?i)(?:GREENLIGHT_(?:AUTH_)?TOKEN\s*=\s*|Bearer\s+)(eyJ[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{10,})'''
+tags = ["secret", "jwt", "greenlight"]
+
+[[rules]]
+id = "local-macos-volume-path"
+description = "Prevent committing hardcoded macOS external volume paths"
+regex = '''/Volumes/[A-Za-z0-9_-]+/'''
+tags = ["privacy", "path"]
+  [rules.allowlist]
+  paths = ['''\.gitleaks\.toml$''']
+
+[[rules]]
+id = "personal-webmail-address"
+description = "Prevent accidental commits of personal webmail addresses"
+regex = '''[A-Za-z0-9._%+-]+@(?:gmail|yahoo|hotmail|outlook|icloud|protonmail|me)\.com'''
+tags = ["privacy", "pii"]
+  [rules.allowlist]
+  paths = ['''\.gitleaks\.toml$''']
+
+[allowlist]
+description = "Ignore local virtualenvs and caches"
+paths = [
+  '''^\.venv/''',
+  '''^private/''',
+  '''^backups/''',
+  '''^scratch/''',
+  '''^uv\.lock$''',
+]

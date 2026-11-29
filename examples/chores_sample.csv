@@ -1,0 +1,8 @@
+title,description,amount,frequency,days,due_date,child_name,requires_photo
+Make Bed,Make bed neatly each morning,0.50,daily,,,Lex,false
+Feed the Dog,Fill water and food bowls,1.00,daily,,,Lex,false
+Clean Room,Put away clothes and vacuum floor,3.00,weekly,Saturday,,Lex,true
+Empty Dishwasher,Unload clean dishes to cabinets,1.50,weekly,Mon|Wed|Fri,,Zee,false
+Take Out Trash,Take bins to the curb,2.00,weekly,Tuesday,,Zee,false
+Wash the Car,Wash and vacuum the family car,10.00,once,,2026-09-06,Lex,true
+Read for 30 Minutes,Read a chapter book,1.00,daily,,,Vladito,false

@@ -1,0 +1,293 @@
+{
+  "version": "1.0.0",
+  "generated_at": "2026-01-15T12:00:00Z",
+  "account_owner": "Sample Family (Ryan & Madrea)",
+  "family": {
+    "parents": ["Ryan", "Madrea"],
+    "children": [
+      {
+        "name": "Zee",
+        "first_name": "Zee",
+        "weekly_allowance_target": 15.00,
+        "balance": {
+          "spend": 15.00,
+          "save": 10.00,
+          "total": 25.00
+        },
+        "shower_days": ["sunday", "tuesday", "thursday"],
+        "bus_am": "7:30 AM (Bus 01)",
+        "bus_pm": "3:30 PM (Bus 01)",
+        "morning_routine_start": "6:30 AM",
+        "extracurriculars": ["Soccer", "Scouts"]
+      },
+      {
+        "name": "Lex",
+        "first_name": "Lex",
+        "weekly_allowance_target": 10.00,
+        "balance": {
+          "spend": 10.00,
+          "save": 5.00,
+          "total": 15.00
+        },
+        "shower_days": ["monday", "wednesday", "friday"],
+        "bus_am": "8:30 AM (Bus 02)",
+        "bus_pm": "4:00 PM (Bus 02)",
+        "morning_routine_start": "7:30 AM",
+        "extracurriculars": ["Sports", "Scouts"]
+      },
+      {
+        "name": "Vladito",
+        "first_name": "Vladito",
+        "weekly_allowance_target": 8.00,
+        "balance": {
+          "spend": 6.00,
+          "save": 4.00,
+          "total": 10.00
+        },
+        "shower_days": ["sunday", "wednesday"],
+        "bus_am": "8:00 AM (Bus 03)",
+        "bus_pm": "3:45 PM (Bus 03)",
+        "morning_routine_start": "7:00 AM",
+        "extracurriculars": ["Music", "Scouts"]
+      }
+    ]
+  },
+  "routines": [
+    {
+      "title": "Morning Routine",
+      "description": "Bathroom (teeth, hair, deodorant, wash face) + get dressed + make bed + breakfast",
+      "frequency": "daily",
+      "child_name": "Zee",
+      "time_window": "6:30 AM - 7:15 AM",
+      "type": "morning_routine"
+    },
+    {
+      "title": "Morning Routine",
+      "description": "Bathroom (teeth, hair, deodorant, wash face) + get dressed + make bed + breakfast",
+      "frequency": "daily",
+      "child_name": "Lex",
+      "time_window": "7:30 AM - 8:15 AM",
+      "type": "morning_routine"
+    },
+    {
+      "title": "Morning Routine",
+      "description": "Brush teeth + get dressed + make bed + breakfast",
+      "frequency": "daily",
+      "child_name": "Vladito",
+      "time_window": "7:00 AM - 7:45 AM",
+      "type": "morning_routine"
+    },
+    {
+      "title": "Feed the Dogs (Morning)",
+      "description": "Feed dogs (dry food + wet food) and refresh water bowl",
+      "frequency": "daily",
+      "child_name": "All",
+      "time_window": "7:00 AM - 7:30 AM",
+      "type": "morning_routine"
+    },
+    {
+      "title": "Feed the Dogs (Dinner)",
+      "description": "Feed dogs at dinner time (dry food + wet food)",
+      "frequency": "daily",
+      "child_name": "All",
+      "time_window": "6:00 PM - 7:00 PM",
+      "type": "evening_routine"
+    },
+    {
+      "title": "Sunday Prep",
+      "description": "Put clothes for the week in cubby & plan breakfasts for the week",
+      "frequency": "weekly",
+      "days": ["sunday"],
+      "child_name": "All",
+      "type": "weekly_routine"
+    },
+    {
+      "title": "Take a Shower (Zee)",
+      "description": "Evening shower",
+      "frequency": "weekly",
+      "days": ["sunday", "tuesday", "thursday"],
+      "child_name": "Zee",
+      "type": "evening_routine"
+    },
+    {
+      "title": "Take a Shower (Lex)",
+      "description": "Evening shower",
+      "frequency": "weekly",
+      "days": ["monday", "wednesday", "friday"],
+      "child_name": "Lex",
+      "type": "evening_routine"
+    },
+    {
+      "title": "Family Reset & Bedtime",
+      "description": "Tidy common rooms + backpacks ready + brush teeth + PJs + reading (8:00-8:30pm)",
+      "frequency": "daily",
+      "time_window": "8:00 PM - 8:30 PM",
+      "child_name": "All",
+      "type": "bedtime_routine"
+    }
+  ],
+  "chores": [
+    {
+      "title": "Clean bedroom",
+      "description": "Clothes in hamper + items in boxes/drawers/baskets + bed made",
+      "amount": 0.00,
+      "frequency": "daily",
+      "child_name": "Lex",
+      "type": "allowance"
+    },
+    {
+      "title": "Clean bedroom",
+      "description": "Clothes in hamper + items in boxes/drawers/baskets + bed made",
+      "amount": 0.00,
+      "frequency": "daily",
+      "child_name": "Zee",
+      "type": "allowance"
+    },
+    {
+      "title": "Clean bedroom",
+      "description": "Clothes in hamper + toys put away + bed made",
+      "amount": 0.00,
+      "frequency": "daily",
+      "child_name": "Vladito",
+      "type": "allowance"
+    },
+    {
+      "title": "Do your homework",
+      "description": "Complete daily homework & practice skill (5:00-6:00pm)",
+      "amount": 0.00,
+      "frequency": "daily",
+      "child_name": "Lex",
+      "type": "allowance"
+    },
+    {
+      "title": "Do your homework",
+      "description": "Complete daily homework & practice skill (5:00-6:00pm)",
+      "amount": 0.00,
+      "frequency": "daily",
+      "child_name": "Zee",
+      "type": "allowance"
+    },
+    {
+      "title": "Take out bins to curb",
+      "description": "Bring trash and recycling bins to curb",
+      "amount": 0.00,
+      "frequency": "weekly",
+      "days": ["monday"],
+      "child_name": "All",
+      "type": "allowance"
+    },
+    {
+      "title": "Bring in garbage bins",
+      "description": "Bring in empty bins from curb",
+      "amount": 0.00,
+      "frequency": "weekly",
+      "days": ["tuesday"],
+      "child_name": "Lex",
+      "type": "allowance"
+    },
+    {
+      "title": "Bring in garbage bins",
+      "description": "Bring in empty bins from curb",
+      "amount": 0.00,
+      "frequency": "weekly",
+      "days": ["tuesday"],
+      "child_name": "Zee",
+      "type": "allowance"
+    },
+    {
+      "title": "Garbage - Collect around house",
+      "description": "Collect trash from bathrooms and laundry room",
+      "amount": 0.00,
+      "frequency": "weekly",
+      "days": ["sunday"],
+      "child_name": "All",
+      "type": "allowance"
+    },
+    {
+      "title": "Garbage - Empty kitchen",
+      "description": "Empty kitchen trash and recycling bins",
+      "amount": 0.00,
+      "frequency": "daily",
+      "child_name": "All",
+      "type": "allowance"
+    },
+    {
+      "title": "Garbage - Put new bags",
+      "description": "Put fresh bags into all trash cans",
+      "amount": 0.00,
+      "frequency": "weekly",
+      "days": ["sunday"],
+      "child_name": "All",
+      "type": "allowance"
+    },
+    {
+      "title": "Clean Bathroom",
+      "description": "Scrub toilet + wipe sink + clean mirror + scrub tub/shower",
+      "amount": 3.00,
+      "frequency": "weekly",
+      "days": ["saturday"],
+      "child_name": "All",
+      "type": "pay_per_chore",
+      "requires_photo": true
+    },
+    {
+      "title": "Do Laundry",
+      "description": "Separate colors + washer + dryer + sort into baskets for Zee/Lex/Vladito (Madrea folds)",
+      "amount": 1.00,
+      "frequency": "weekly",
+      "days": ["saturday"],
+      "child_name": "All",
+      "type": "pay_per_chore"
+    },
+    {
+      "title": "Dishes - Unload",
+      "description": "Pots/pans on drying mat + put away plates/bowls/cups/silverware",
+      "amount": 1.00,
+      "frequency": "daily",
+      "child_name": "All",
+      "type": "pay_per_chore"
+    },
+    {
+      "title": "Dishes - Reload",
+      "description": "Cups on top + silverware basket + plates bottom. Hand-wash baking pans, cast iron, and non-stick!",
+      "amount": 1.00,
+      "frequency": "daily",
+      "child_name": "All",
+      "type": "pay_per_chore"
+    },
+    {
+      "title": "Doggie Duty",
+      "description": "Clean up yard into outdoor bin (if full take out and replace bag)",
+      "amount": 0.50,
+      "frequency": "weekly",
+      "days": ["saturday"],
+      "child_name": "All",
+      "type": "pay_per_chore"
+    },
+    {
+      "title": "Vacuum around the house",
+      "description": "Vacuum all main rooms",
+      "amount": 5.00,
+      "frequency": "weekly",
+      "days": ["saturday"],
+      "child_name": "All",
+      "type": "pay_per_chore"
+    },
+    {
+      "title": "Put away laundry",
+      "description": "Fold and put away clean clothes into drawers",
+      "amount": 0.25,
+      "frequency": "daily",
+      "child_name": "Lex",
+      "type": "pay_per_chore"
+    },
+    {
+      "title": "Take out the trash",
+      "description": "Take indoor trash bag to outside bin",
+      "amount": 0.25,
+      "frequency": "daily",
+      "child_name": "Zee",
+      "type": "pay_per_chore"
+    }
+  ]
+}
