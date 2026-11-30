@@ -246,6 +246,21 @@ Connect `greenlight-mcp` to MCP-compatible AI assistants (Claude Desktop, Google
 
 ---
 
+## Operational Security & Known Limitations
+
+Before running `greenlight-mcp` in live environments, review the following operational considerations:
+
+1. **Scope `GREENLIGHT_ALLOWED_DIRS` in Desktop MCP Clients**: Desktop AI applications (such as Claude Desktop or Cursor) often spawn `stdio` MCP servers with a working directory of `$HOME` or `/`. Always set `GREENLIGHT_ALLOWED_DIRS` explicitly to a dedicated chore-files folder rather than relying on the working-directory fallback.
+2. **Isolate Target Android Devices (`--serial`) & Child Tabs**:
+   - If a personal Android phone with USB debugging is plugged in alongside an emulator, always pass `--serial <emulator-id>` (e.g., `--serial emulator-5554`) and verify the official Greenlight app is open on the **Chores** screen before running `backup`, `ui-populate`, or `ui-wipe`.
+   - Note that `backup` / `backup_greenlight_account` captures live ADB screen state even when `GREENLIGHT_DRY_RUN=true`; restrict `backups/` permissions (`chmod 700 backups`) on shared multi-user machines.
+   - Default UI coordinates and `DEFAULT_CHILD_TABS` (`Zee`, `Lex`, `Vladito`) are calibrated for a `1280x2856` (`560dpi`) reference AVD—customize `ChildTabConfig` / `DeviceGeometry` (see [UI Automation Guide](docs/ui_automation_guide.md)) to match your household's profiles before running `ui-populate`, and use exact child names or IDs when siblings share a name prefix.
+3. **Keep Human-in-the-Loop Confirmation Enabled**: Keep `GREENLIGHT_DRY_RUN=true` during planning and validation. When enabling live writes, keep tool-call confirmation prompts active in your MCP host—especially on shared family accounts where chore titles or notes from child profiles or third-party CSVs enter LLM context alongside `create_chore`, `complete_chore`, and `delete_chore`.
+4. **Unofficial Integration & Account Risk (`AS-IS`)**: Greenlight does not currently issue chore-scoped OAuth or personal access tokens. Any manually configured `GREENLIGHT_AUTH_TOKEN` carries full parent-account privileges, and automated API or UI actions may violate Greenlight's Terms of Service or trigger anti-fraud rate limits or account locks. Prefer offline dry-run validation or local emulator workflows, and use this software strictly at your own risk.
+5. **Hash-Verified Dependency Installs**: For deterministic, hash-checked installs matching CI, run `uv sync --locked` against `uv.lock` instead of floating `pip install` ranges.
+
+---
+
 ## Security & Vulnerability Reporting
 
 Please review [SECURITY.md](SECURITY.md) to report security issues privately via [GitHub Security Advisories](https://github.com/sonofagl1tch/greenlight-mcp/security/advisories/new).
