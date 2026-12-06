@@ -36,7 +36,7 @@ chmod 600 .env
 
 ### Workflow A: Android Studio Emulator + Official Play Store App (Recommended)
 1. Install **Android Studio** and open **Virtual Device Manager**.
-2. Create a Pixel Virtual Device (e.g., **Pixel 10 Pro**, 1280x2856 @ 560dpi) with **Google Play** services enabled—always install the official Greenlight app directly from the Google Play Store (never from third-party APK websites).
+2. Create a Pixel Virtual Device (e.g., **Pixel 10 Pro**, 1280x2856 @ 560dpi) with **Google Play** services enabled. Always install the official Greenlight app directly from the Google Play Store (never from third-party APK websites).
 3. Sign into your Greenlight parent account inside the emulator.
 4. Run backups and batch chore updates directly via CLI:
    ```bash

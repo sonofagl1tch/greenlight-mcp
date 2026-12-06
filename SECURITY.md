@@ -43,6 +43,6 @@ As an open-source community project, we aim for the following best-effort target
 
 ### Out of Scope (Third-Party Services)
 - `greenlight-mcp` is an independent, unofficial project and is **not affiliated with Greenlight Financial Technology, Inc.**
-- **Never test against third-party production infrastructure.** Any vulnerability discovered in Greenlight's own mobile applications, APIs, or infrastructure must be reported directly to Greenlight through their official security channels—not to this repository.
+- **Never test against third-party production infrastructure.** Any vulnerability discovered in Greenlight's own mobile applications, APIs, or infrastructure must be reported directly to Greenlight through their official security channels rather than this repository.
 
 Good-faith security research conducted exclusively against local installations and synthetic test fixtures of `greenlight-mcp` in accordance with this policy is welcomed and appreciated.

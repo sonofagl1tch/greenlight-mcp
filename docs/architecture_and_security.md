@@ -50,14 +50,14 @@ flowchart TB
 ## 3. Data Privacy & Repository Hygiene
 
 1. **Synthetic Repository Fixtures Only**: All sample datasets (`data/greenlight_v1.*`, `examples/*`) and unit test fixtures use synthetic personas (`Zee`, `Lex`, `Vladito`, `Ryan`, `Madrea`) with rounded placeholder schedules and balances.
-2. **Gitignored Private Storage**: Real household schedules belong in `private/` and emulator snapshots in `backups/`—both excluded via `.gitignore` and guarded by `.gitleaks.toml` pre-commit rules. On multi-user systems, restrict directory permissions (`chmod 700 private backups`).
+2. **Gitignored Private Storage**: Real household schedules belong in `private/` and emulator snapshots in `backups/`, both excluded via `.gitignore` and guarded by `.gitleaks.toml` pre-commit rules. On multi-user systems, restrict directory permissions (`chmod 700 private backups`).
 3. **Device Temp Cleanup**: Screenshots and UIAutomator XML dumps use randomized `/data/local/tmp/gl_*` filenames inside `try / finally` blocks so temporary files are removed from the emulator immediately after transfer.
 
 ---
 
 ## 4. Operational Considerations & Residual Risks
 
-To preserve out-of-the-box usability for local CLI and emulator workflows, the following residual behaviors are intentionally left configurable rather than hard-blocked—operators should apply these practices in production use:
+To preserve out-of-the-box usability for local CLI and emulator workflows, the following residual behaviors are intentionally left configurable rather than hard-blocked. Operators should apply these practices in production use:
 
 - **Explicit Directory Allowlisting for GUI MCP Hosts**: When `GREENLIGHT_ALLOWED_DIRS` is unset, file tools default to `Path.cwd()`. Because GUI MCP hosts may launch child processes from `$HOME` or `/`, always set `GREENLIGHT_ALLOWED_DIRS` to a dedicated folder containing only chore CSV/JSON files.
 - **ADB Device Selection & Foreground State**: `AdbSession` permits both virtual (`emulator-*`) and physical USB-debugged Android devices. Always pass `--serial <device-id>` when multiple devices are connected, confirm the Greenlight app is in the foreground before running UI commands, and customize `ChildTabConfig` for your household's child tabs. Note that `backup_greenlight_account` reads live ADB UI state regardless of `GREENLIGHT_DRY_RUN`.

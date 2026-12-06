@@ -9,8 +9,8 @@ An MCP (Model Context Protocol) server, command-line toolkit, and native Android
 ## Key Features
 
 - **Dual-Path Execution Model**:
-  - **Native Android UI Automation Engine (Recommended)**: Automated Jetpack Compose UI orchestration via ADB (`greenlight-cli ui-populate` / `ui-wipe`)—requires zero API tokens and works directly with the official Android app in an emulator.
-  - **Mock / Dry-Run & Optional Session Client**: Offline schema/assignment validation (`--dry-run` default) plus an optional `FastMCP` client interface.
+  - **Native Android UI Automation Engine (Recommended)**: Automated Jetpack Compose UI orchestration via ADB (`greenlight-cli ui-populate` / `ui-wipe`). Requires zero API tokens and works directly with the official Play Store Android app in an emulator.
+  - **Mock / Dry-Run & Optional Session Client**: Offline schema and assignment validation (active automatically whenever `GREENLIGHT_AUTH_TOKEN` is unset or `GREENLIGHT_DRY_RUN=true`, or via `--dry-run` on CLI) plus an `MCPServer` stdio interface.
 - **Canonical Dataset Support (`greenlight_v1`)**: Structured schema supporting daily/weekly routines, allowance-linked chores, pay-per-chore rewards, 100% Spend Anywhere bucket allocation, and photo proof verification.
 - **Point-in-Time Backup & Snapshot System**: Captures account state (`greenlight-cli backup`) including manifests, UIAutomator XML trees, and visual confirmation screenshots.
 - **Hardened Security Defaults**:
@@ -72,10 +72,9 @@ Clone the repository and install in an isolated virtual environment using `uv` (
 git clone https://github.com/sonofagl1tch/greenlight-mcp.git
 cd greenlight-mcp
 
-# Using uv (recommended)
-uv venv
+# Using uv with hash-verified lockfile (recommended)
+uv sync --locked --extra dev
 source .venv/bin/activate
-uv pip install -e ".[dev]"
 ```
 
 Or using standard Python `venv`:
@@ -102,15 +101,20 @@ greenlight-cli --dry-run ui-populate data/greenlight_v1.json
 
 ### 3. Backup & Populate via Android Studio Emulator
 
+> [!IMPORTANT]
+> **Before Live Usage (First-Time Household Setup)**
+> 1. **Customize Child Tabs & Screen Geometry**: Out of the box, `DEFAULT_CHILD_TABS` (`Zee`, `Lex`, `Vladito`) and touch coordinates in `src/greenlight_mcp/ui_automator.py` are calibrated for a **Pixel 10 Pro AVD (`1280x2856` @ `560dpi`)**. Update `DEFAULT_CHILD_TABS` / `DeviceGeometry` to match your own children's names, profile tab order, and screen resolution before running live UI commands (see the [UI Automation Guide](docs/ui_automation_guide.md)).
+> 2. **Pin Your Emulator Serial (`--serial`)**: If a personal USB-debugged Android phone is connected alongside your emulator, always pass `--serial emulator-5554` (see `adb devices`) and make sure the official Greenlight app is open on the **Chores** tab in the foreground.
+
 ```bash
 # 1. Capture a point-in-time snapshot before making changes
-greenlight-cli backup --output-dir backups/
+greenlight-cli backup --output-dir backups/ --serial emulator-5554
 
 # 2. Optional: Clear existing active chores on the emulator (requires --yes)
-greenlight-cli ui-wipe --max-chores 20 --yes
+greenlight-cli ui-wipe --max-chores 20 --serial emulator-5554 --yes
 
 # 3. Batch-populate chores from your JSON or CSV dataset
-greenlight-cli ui-populate data/greenlight_v1.json
+greenlight-cli ui-populate data/greenlight_v1.json --serial emulator-5554
 ```
 
 Generated snapshot structure:
@@ -238,11 +242,11 @@ Connect `greenlight-mcp` to MCP-compatible AI assistants (Claude Desktop, Google
 ## Documentation
 
 1. **[Documentation Index](docs/README.md)**
-2. **[Architecture & Security Model](docs/architecture_and_security.md)** — Dual-engine design, STRIDE threat model, and defense-in-depth controls.
-3. **[UI Automation & Jetpack Compose Guide](docs/ui_automation_guide.md)** — Android Studio AVD setup, display geometry, and `ui-populate` / `ui-wipe` workflows.
-4. **[Backup & Recovery Guide](docs/backup_and_recovery_guide.md)** — Point-in-time snapshots, manifests, and privacy/sanitization practices.
-5. **[Connection Methods Comparison](docs/connection_methods.md)** — Comparing Native UI Automation, Mock/Dry-Run Mode, and Direct HTTPS Sessions.
-6. **[Session & Environment Configuration Guide](docs/token_extraction_guide.md)** — Configuring environment variables, safety caps, and directory sandboxes.
+2. **[Architecture & Security Model](docs/architecture_and_security.md)**: Dual-engine design, STRIDE threat model, and defense-in-depth controls.
+3. **[UI Automation & Jetpack Compose Guide](docs/ui_automation_guide.md)**: Android Studio AVD setup, display geometry, household tab calibration, and `ui-populate` / `ui-wipe` workflows.
+4. **[Backup & Recovery Guide](docs/backup_and_recovery_guide.md)**: Point-in-time snapshots, manifests, and privacy/sanitization practices.
+5. **[Connection Methods Comparison](docs/connection_methods.md)**: Comparing Native UI Automation, Mock/Dry-Run Mode, and Direct HTTPS Sessions.
+6. **[Session & Environment Configuration Guide](docs/token_extraction_guide.md)**: Configuring environment variables, safety caps, and directory sandboxes.
 
 ---
 
@@ -250,13 +254,13 @@ Connect `greenlight-mcp` to MCP-compatible AI assistants (Claude Desktop, Google
 
 Before running `greenlight-mcp` in live environments, review the following operational considerations:
 
-1. **Scope `GREENLIGHT_ALLOWED_DIRS` in Desktop MCP Clients**: Desktop AI applications (such as Claude Desktop or Cursor) often spawn `stdio` MCP servers with a working directory of `$HOME` or `/`. Always set `GREENLIGHT_ALLOWED_DIRS` explicitly to a dedicated chore-files folder rather than relying on the working-directory fallback.
+1. **Scope `GREENLIGHT_ALLOWED_DIRS` in Desktop MCP Clients**: Desktop AI applications (such as Claude Desktop, Antigravity, or Cursor) often spawn `stdio` MCP servers with a working directory of `$HOME` or `/`. Always set `GREENLIGHT_ALLOWED_DIRS` explicitly to a dedicated chore-files folder rather than relying on the working-directory fallback.
 2. **Isolate Target Android Devices (`--serial`) & Child Tabs**:
    - If a personal Android phone with USB debugging is plugged in alongside an emulator, always pass `--serial <emulator-id>` (e.g., `--serial emulator-5554`) and verify the official Greenlight app is open on the **Chores** screen before running `backup`, `ui-populate`, or `ui-wipe`.
    - Note that `backup` / `backup_greenlight_account` captures live ADB screen state even when `GREENLIGHT_DRY_RUN=true`; restrict `backups/` permissions (`chmod 700 backups`) on shared multi-user machines.
-   - Default UI coordinates and `DEFAULT_CHILD_TABS` (`Zee`, `Lex`, `Vladito`) are calibrated for a `1280x2856` (`560dpi`) reference AVD—customize `ChildTabConfig` / `DeviceGeometry` (see [UI Automation Guide](docs/ui_automation_guide.md)) to match your household's profiles before running `ui-populate`, and use exact child names or IDs when siblings share a name prefix.
-3. **Keep Human-in-the-Loop Confirmation Enabled**: Keep `GREENLIGHT_DRY_RUN=true` during planning and validation. When enabling live writes, keep tool-call confirmation prompts active in your MCP host—especially on shared family accounts where chore titles or notes from child profiles or third-party CSVs enter LLM context alongside `create_chore`, `complete_chore`, and `delete_chore`.
-4. **Unofficial Integration & Account Risk (`AS-IS`)**: Greenlight does not currently issue chore-scoped OAuth or personal access tokens. Any manually configured `GREENLIGHT_AUTH_TOKEN` carries full parent-account privileges, and automated API or UI actions may violate Greenlight's Terms of Service or trigger anti-fraud rate limits or account locks. Prefer offline dry-run validation or local emulator workflows, and use this software strictly at your own risk.
+   - Default UI coordinates and `DEFAULT_CHILD_TABS` (`Zee`, `Lex`, `Vladito`) are calibrated for a `1280x2856` (`560dpi`) reference AVD. Customize `ChildTabConfig` / `DeviceGeometry` (see [UI Automation Guide](docs/ui_automation_guide.md)) to match your household's profiles before running `ui-populate`, and use exact child names or IDs when siblings share a name prefix.
+3. **Keep Human-in-the-Loop Confirmation Enabled**: Keep `GREENLIGHT_DRY_RUN=true` during planning and validation. When enabling live writes, keep tool-call confirmation prompts active in your MCP host, especially on shared family accounts where chore titles or notes from child profiles or third-party CSVs enter LLM context alongside `create_chore`, `complete_chore`, and `delete_chore`.
+4. **Unofficial Integration & Account Risk (`AS-IS`)**: Greenlight does not currently issue chore-scoped OAuth or personal access tokens. Any manually configured `GREENLIGHT_AUTH_TOKEN` carries full parent-account privileges, and automated API or UI actions may violate Greenlight's Terms of Service or trigger anti-fraud rate limits or account locks. Prefer offline dry-run validation or local Play Store emulator workflows, and use this software strictly at your own risk.
 5. **Hash-Verified Dependency Installs**: For deterministic, hash-checked installs matching CI, run `uv sync --locked` against `uv.lock` instead of floating `pip install` ranges.
 
 ---

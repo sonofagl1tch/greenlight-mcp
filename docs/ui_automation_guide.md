@@ -31,9 +31,16 @@ Default coordinates in `DeviceGeometry` (`src/greenlight_mcp/ui_automator.py`) a
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **X** | `130` | `255` | `380` | `500` | `625` | `745` | `870` |
 
-### Customizing Child Tabs in Python
+### Required Pre-Flight Setup for Your Household
 
-If your household has different child names or screen resolutions, pass custom `ChildTabConfig` entries to `DeviceGeometry`:
+Before running `greenlight-cli ui-populate` or `greenlight-cli backup` against your own family account:
+
+1. **Match Your Children's Names & Tab Order**:
+   - For CLI runs (`greenlight-cli ui-populate`), update `DEFAULT_CHILD_TABS` in `src/greenlight_mcp/ui_automator.py` so each `ChildTabConfig` matches the exact display order and first names shown across the top of your Greenlight **Chores** tab.
+   - If you use a screen resolution other than `1280x2856` (`560dpi`), run `adb -s emulator-5554 shell uiautomator dump /data/local/tmp/ui.xml && adb -s emulator-5554 shell cat /data/local/tmp/ui.xml` while viewing the Chores screen to inspect `[x1,y1][x2,y2]` bounds for your device.
+2. **Keep Greenlight Open & Pin `--serial`**:
+   - Unlock the emulator, open the official Greenlight app to the **Chores** tab, and pass `--serial emulator-5554` (verified via `adb devices`) whenever another USB-debugged Android phone or tablet is plugged into your computer.
+3. **Customizing `DeviceGeometry` in Python**:
 
 ```python
 from greenlight_mcp.ui_automator import ChildTabConfig, DeviceGeometry, GreenlightUIAutomator
