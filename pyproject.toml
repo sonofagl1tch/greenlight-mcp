@@ -37,7 +37,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-    "bandit[toml]>=1.7.10",
+    "bandit[toml]>=1.9.4",
     "mypy>=1.11.0",
     "pip-audit>=2.7.0",
     "pytest>=8.0.0",
